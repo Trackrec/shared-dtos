@@ -70,7 +70,27 @@ export interface ProjectWithUserPostions {
   };
 }
 
+/** Role facts retained with a score: which roles earned a criterion, and the role held now. Recruiter responses strip them unless an allowlist names them. */
+export interface MatchRoleDto {
+  positionId: number;
+  title: string;
+  company: string;
+}
+
+export interface MatchEvidenceDto extends MatchRoleDto {
+  startMonth: number | null;
+  startYear: number | null;
+  endMonth: number | null;
+  endYear: number | null;
+  current: boolean;
+  months: number;
+  endedMonthsAgo: number | null;
+  matched: string[];
+}
+
 export interface PointsDto {
+  evidence?: Record<string, MatchEvidenceDto[]>;
+  currentRole?: MatchRoleDto;
   otePoints?: number;
   workedInPoints?: number;
   /** A catalogue industry near the job's market, when worked-in earns partial credit. */
