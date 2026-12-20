@@ -277,7 +277,7 @@ export type LeadershipIsASkipCode = Assert<
   'leadership_not_priced' extends OteSkipCode ? true : false
 >;
 
-// 8. The thirteen reasons: no_ask so the card a declined ask lands on has one
+// 8. The fourteen reasons: no_ask so the card a declined ask lands on has one
 //    spelling in both apps; too_early so the fork card a seller under three
 //    years sees is one card and not a lock with no field; folded_into_band_1
 //    so the pay card an old client still lays out reads as one quiet line;
@@ -287,12 +287,14 @@ export type LeadershipIsASkipCode = Assert<
 //    before 2019 is one quiet line and not a lock with no field; and
 //    no_headcount so a company with no count on file is one quiet line too,
 //    since nothing the person can type puts a headcount on a company.
-export type ThirteenReasons = Assert<
+//    unsupported_seat distinguishes an inapplicable comparison from a missing estimate.
+export type FourteenReasons = Assert<
   Same<
     RundownBenchmarkReason,
     | 'never_made_the_move'
     | 'leadership_not_priced'
     | 'unsupported_country'
+    | 'unsupported_seat'
     | 'no_estimate'
     | 'thin_cohort'
     | 'no_current_title'
