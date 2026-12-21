@@ -400,7 +400,10 @@ export type RundownBenchmarkConfidence = 'high' | 'medium' | 'low';
  * role". `leadership_not_priced`: the money cards for somebody in a leadership role,
  * the same spelling as the OteSkipCode, so the frontend renders Victor's
  * leadership line once and keys it off one string. `unsupported_country`:
- * money cards outside USD and CAD. `no_estimate`: the cards that need an
+ * money cards outside USD and CAD. `unsupported_seat`: a comparison that
+ * does not apply to the role, such as closing figures for a booking-only
+ * history or experience bands for a priced SDR or leadership seat.
+ * `no_estimate`: the cards that need an
  * estimate (next_band, earn_vs_worth, city_premium) when the estimator skipped
  * for any other reason; band 1 already says why. `thin_cohort`: under 25
  * people at the widest step. `no_current_title`: next_move and time_in_title
@@ -450,6 +453,7 @@ export type RundownBenchmarkReason =
   | 'never_made_the_move'
   | 'leadership_not_priced'
   | 'unsupported_country'
+  | 'unsupported_seat'
   | 'no_estimate'
   | 'thin_cohort'
   | 'no_current_title'
